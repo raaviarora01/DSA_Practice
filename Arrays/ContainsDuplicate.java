@@ -37,4 +37,15 @@ public class ContainsDuplicate{
      * Time Complexity: O(n) - The method iterates through the input array once, and each insertion/check in the HashSet takes O(1) time on average.
      * Space Complexity: O(n) - The method uses additional space for the HashSet to store seen elements.
      */
+    public boolean containsDuplicateOptimal(int[] nums) {
+        Set<Integer> set = new HashSet<>();
+
+        for(int num : nums){
+            if(!set.add(num)){
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
