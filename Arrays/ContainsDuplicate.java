@@ -2,6 +2,10 @@
 
 package Arrays;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 public class ContainsDuplicate{
 
     /* Brute Force Approach: Checks if the array contains any duplicates by comparing each element with every other element.
