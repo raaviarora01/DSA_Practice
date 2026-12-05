@@ -6,6 +6,8 @@
 package Strings;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ValidAnagram {
     
@@ -22,5 +24,28 @@ public class ValidAnagram {
         Arrays.sort(tArr);
 
         return Arrays.equals(sArr, tArr);
+    }
+
+    // Better Approach: HashMap to count the frequency of each character in both strings and compare the counts.
+    // Time Complexity: O(n) - The method iterates through both strings once, where n is the length of the strings.
+    // Space Complexity: O(n) - The method uses additional space for the HashMap to store the character counts.
+    public boolean isAnagramBetter(String s, String t) {
+        if(s.length() != t.length()) return false;
+
+        Map<Character, Integer> map = new HashMap<>();
+
+        for(char ch : s.toCharArray()){
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        for(char ch : t.toCharArray()){
+            if(!map.containsKey(ch) || map.get(ch) == 0){
+                return false;
+            }
+
+            map.put(ch, map.get(ch) - 1);
+        }
+
+        return true;
     }
 }
