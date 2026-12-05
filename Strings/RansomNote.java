@@ -30,5 +30,26 @@ public class RansomNote {
 
         return true;
     }
+
+    // Optimal Approach: Use an array of size 26 to count the frequency of each character in magazine, then iterate through ransomNote to check if each character can be constructed from magazine.
+    // Time Complexity: O(n + m) where n is the length of ransomNote and m is the length of magazine.
+    // Space Complexity: O(1) since we are using a fixed size array of 26 for lowercase English letters.
+    public boolean canConstructOptimal(String ransomNote, String magazine) {
+        int[] count = new int[26];
+
+        for(char ch : magazine.toCharArray()){
+            count[ch - 'a']++;
+        }
+
+        for(char ch : ransomNote.toCharArray()){
+            if(count[ch - 'a'] == 0){
+                return false;
+            }
+
+            count[ch - 'a']--;
+        }
+
+        return true;
+    }
     
 }
