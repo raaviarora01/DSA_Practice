@@ -15,6 +15,7 @@ import java.util.Deque;
 
 public class ValidParentheses {
 
+    // Approach: Use a stack(LIFO) to keep track of opening brackets. For each closing bracket, check if it matches the top of the stack.
     // Time Complexity: O(n) - The method iterates through the input string once, where n is the length of the string.
     // Space Complexity: O(n) - The method uses a stack to store the opening brackets, which in the worst case can store all the characters in the input string.
     public boolean isValid(String s) {

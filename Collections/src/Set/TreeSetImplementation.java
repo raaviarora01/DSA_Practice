@@ -1,7 +1,5 @@
 package Set;
 
-import com.sun.source.tree.Tree;
-
 import java.util.Comparator;
 import java.util.Set;
 import java.util.TreeSet;
