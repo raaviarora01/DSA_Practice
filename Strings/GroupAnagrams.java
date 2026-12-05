@@ -67,4 +67,25 @@ public class GroupAnagrams {
 
         return new ArrayList<>(map.values());
     }
+
+    // Optimal Approach: Group anagrams by counting the frequency of each character in the string and using a HashMap to group them.
+    // Time Complexity: O(n * k) where n is the number of strings and k is the maximum length of a string. This is because we are counting the frequency of each character in the string to check for anagrams.
+    // Space Complexity: O(n * k) where n is the number of strings and k is the maximum length of a string. This is because we are storing the grouped anagrams in a HashMap.
+    public List<List<String>> groupAnagramsOptimal(String[] strs) {
+        Map<String, List<String>> map = new HashMap<>();
+
+        for(String s : strs){
+            int[] count = new int[26];
+
+            for(char c : s.toCharArray()){
+                count[c - 'a']++;
+            }
+
+            String key = Arrays.toString(count);
+
+            map.computeIfAbsent(key, k -> new ArrayList<>()).add(s);
+        }
+
+        return new ArrayList<>(map.values());
+    }
 }
