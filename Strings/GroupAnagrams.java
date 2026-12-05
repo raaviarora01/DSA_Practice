@@ -4,7 +4,9 @@ package Strings;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GroupAnagrams {
     
@@ -47,5 +49,22 @@ public class GroupAnagrams {
         Arrays.sort(b);
 
         return Arrays.equals(a,b);
+    }
+
+    // Better Approach: Group anagrams by sorting the characters of each string and using a HashMap to group them.
+    // Time Complexity: O(n * k log k) where n is the number of strings and k is the maximum length of a string. This is because we are sorting the characters of each string to check for anagrams.
+    // Space Complexity: O(n * k) where n is the number of strings and k is the maximum length of a string. This is because we are storing the grouped anagrams in a HashMap.
+    public List<List<String>> groupAnagramsBetter(String[] strs) {
+        Map<String, List<String>> map = new HashMap<>();
+
+        for(String s : strs){
+            char[] arr = s.toCharArray();
+            Arrays.sort(arr);
+            String key = new String(arr);
+
+            map.computeIfAbsent(key, k -> new ArrayList<>()).add(s);
+        }
+
+        return new ArrayList<>(map.values());
     }
 }
