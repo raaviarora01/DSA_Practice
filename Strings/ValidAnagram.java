@@ -28,7 +28,7 @@ public class ValidAnagram {
 
     // Better Approach: HashMap to count the frequency of each character in both strings and compare the counts.
     // Time Complexity: O(n) - The method iterates through both strings once, where n is the length of the strings.
-    // Space Complexity: O(n) - The method uses additional space for the HashMap to store the character counts.
+    // Space Complexity: O(k) - The method uses additional space for the HashMap to store the character counts, where k is the number of unique characters.
     public boolean isAnagramBetter(String s, String t) {
         if(s.length() != t.length()) return false;
 
@@ -44,6 +44,26 @@ public class ValidAnagram {
             }
 
             map.put(ch, map.get(ch) - 1);
+        }
+
+        return true;
+    }
+
+    // Optimal Approach: Use an array to count the frequency of each character in both strings and compare the counts.
+    // Time Complexity: O(n + 26) = O(n) - The method iterates through both strings once, where n is the length of the strings.
+    // Space Complexity: O(26) = O(1) - The method uses a fixed-size array of length 26 to store the character counts, which is constant space.
+    public boolean isAnagramOptimal(String s, String t) {
+        if(s.length() != t.length()) return false;
+
+        int[] count = new int[26];
+
+        for(int i=0; i<s.length(); i++){
+            count[s.charAt(i) - 'a']++;
+            count[t.charAt(i) - 'a']--;
+        }
+
+        for(int c : count){
+            if(c != 0) return false;
         }
 
         return true;
