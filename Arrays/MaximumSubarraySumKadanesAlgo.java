@@ -37,6 +37,26 @@ public class MaximumSubarraySumKadanesAlgo {
  
         return max;
     }
+
+    // Better Approach 2: Use prefix sum array to calculate the sum of subarrays and return the one with the largest sum.
+    // Time Complexity: O(n^2), Space Complexity: O(n) 
+    public int maxSubArray(int[] nums) {
+        int  n = nums.length;
+        int prefix[] = new int[n+1];
+        
+        for(int i=0; i<n; i++){
+            prefix[i+1] = nums[i] + prefix[i];
+        }
+
+        int maxSum = Integer.MIN_VALUE;
+        for(int i=0; i<n; i++){
+            for(int j=i; j<nums.length; j++){
+                maxSum = Math.max(maxSum, prefix[j+1] - prefix[i]);
+            }
+        }
+
+        return maxSum;
+    }
  
     // Optimal approach: Kadane's Algorithm. Use a variable to keep track of the current subarray sum and update the maximum sum accordingly.
     // Time Complexity: O(n), Space Complexity: O(1)
