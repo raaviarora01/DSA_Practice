@@ -73,4 +73,22 @@ public class MaximumSubarraySumKadanesAlgo {
  
         return max;
     }
+
+    // Optimal approach 2: Optimized Prefix Sum. Use a variable to keep track of the minimum prefix sum seen so far and update the maximum sum accordingly.
+    // Time Complexity: O(n), Space Complexity: O(1)
+    public int maxSubArrayOptimizedPrefixSum(int[] nums) {
+        int minPrefix = 0;
+        int prefixSum = 0;
+        int maxSum = Integer.MIN_VALUE;
+
+        for(int i=0; i<nums.length; i++){
+            prefixSum += nums[i];
+
+            maxSum = Math.max(maxSum, prefixSum - minPrefix);
+
+            minPrefix = Math.min(prefixSum, minPrefix);
+        }
+
+        return maxSum;
+    }
 }
