@@ -28,4 +28,27 @@ public class ContainerWithMostWater {
         return result;
     }
 
+    // Optimal Approach: Uses two pointers to find the two lines that form the container with the most water. The left pointer starts at the beginning of the array and the right pointer starts at the end of the array. If the height of the left line is less than the height of the right line, move the left pointer to the right. If the height of the right line is less than or equal to the height of the left line, move the right pointer to the left. Calculate the area at each step and keep track of the maximum area found.
+    // Time Complexity: O(n) - The method iterates over input array once.
+    // Space Complexity: O(1) - The method uses a constant amount of space for variables to store the result.
+    public int maxAreaOptimal(int[] height) {
+        int n = height.length;
+        int left = 0;
+        int right = n - 1;
+        int maxArea = 0;
+
+        while (left < right) {
+            int currentArea = Math.min(height[left], height[right]) * (right - left);
+            maxArea = Math.max(maxArea, currentArea);
+
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        return maxArea;
+    }
+
 }
