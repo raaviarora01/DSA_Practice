@@ -6,6 +6,8 @@ s consists of English letters, digits, symbols and spaces. */
 package Strings;
 
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class LongestSubstringWithoutRepeatingCharacters {
     
@@ -35,4 +37,45 @@ public class LongestSubstringWithoutRepeatingCharacters {
     // Better Approach: Use a HashSet to store the characters in the substring and use two pointers to keep track of the start and end of the substring. If a character has appeared before, move the start pointer to the right until the character is removed from the substring.
     // Time Complexity: O(n) amortized since we are iterating through the string and even though we are using nested loops, the inner loop will not run for all characters in the string. The start pointer will only move to the right when a duplicate character is found, and it will not move back to the left. Therefore, each character will be processed at most twice, leading to an overall time complexity of O(n).
     // Space Complexity: O(min(m, n)) where m is the size of the character set and n is the length of the string.
+    public int lengthOfLongestSubstringBetterHashSet(String s) {
+        Set<Character> set = new HashSet<>();
+        int maxLength = 0;
+        int left = 0;
+
+        for(int right=0; right<s.length(); right++){
+            char ch = s.charAt(right);
+
+            while(set.contains(ch)){
+                set.remove(s.charAt(left));
+                left++;
+            }
+
+            set.add(ch);
+            maxLength = Math.max(maxLength, right - left + 1);
+        }
+
+        return maxLength;
+    }
+
+    // Better Approach 2: Use a boolean array to store the characters in the substring and use two pointers to keep track of the start and end of the substring. If a character has appeared before, move the start pointer to the right until the character is removed from the substring.
+    // Time Complexity: O(n) amortized since we are iterating through the string and even though we are using nested loops, the inner loop will not run for all characters in the string. The start pointer will only move to the right when a duplicate character is found, and it will not move back to the left. Therefore, each character will be processed at most twice, leading to an overall time complexity of O(n).
+    // Space Complexity: O(128) = O(1) since we are using a constant amount of space to store the maximum length and the visited array.
+    public int lengthOfLongestSubstringBetterBooleanArray(String s) {
+        boolean visited[] = new boolean[128];
+        int maxLength = 0;
+        int start = 0;
+
+        for(int end=0; end<s.length(); end++){
+            char ch = s.charAt(end);
+            while(visited[ch]){
+                visited[s.charAt(start)] = false;
+                start++;
+            }
+
+            visited[ch] = true;
+            maxLength = Math.max(maxLength, end - start + 1);
+        }
+
+        return maxLength;
+    }
 }
