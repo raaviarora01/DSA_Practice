@@ -31,4 +31,8 @@ public class LongestSubstringWithoutRepeatingCharacters {
 
         return maxLength;
     }
+
+    // Better Approach: Use a HashSet to store the characters in the substring and use two pointers to keep track of the start and end of the substring. If a character has appeared before, move the start pointer to the right until the character is removed from the substring.
+    // Time Complexity: O(n) amortized since we are iterating through the string and even though we are using nested loops, the inner loop will not run for all characters in the string. The start pointer will only move to the right when a duplicate character is found, and it will not move back to the left. Therefore, each character will be processed at most twice, leading to an overall time complexity of O(n).
+    // Space Complexity: O(min(m, n)) where m is the size of the character set and n is the length of the string.
 }
