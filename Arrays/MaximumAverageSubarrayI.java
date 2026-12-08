@@ -44,4 +44,25 @@ public class MaximumAverageSubarrayI {
 
         return (double) maxSum / k;
     }
+
+    // Optimal Approach: Use Sliding Window technique to calculate the sum of each subarray of length k in O(1) time after an initial O(k) preprocessing step.
+    // Time Complexity: O(n) since we are iterating through the array once to calculate the sum of the first subarray of length k and then iterating through the array again to find the maximum sum of subarrays of length k.
+    // Space Complexity: O(1) since we are using a constant amount of space to store the maximum sum and the current sum.
+    public double findMaxAverageOptimal(int[] nums, int k) {
+        int n = nums.length;
+        int sum = 0;
+
+        for (int i = 0; i < k; i++) {
+            sum += nums[i];
+        }
+
+        int maxSum = sum;
+
+        for (int i = k; i < n; i++) {
+            sum += nums[i] - nums[i - k];
+            maxSum = Math.max(maxSum, sum);
+        }
+
+        return (double) maxSum / k;
+    }
 }
