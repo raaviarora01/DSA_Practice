@@ -6,7 +6,9 @@ s consists of English letters, digits, symbols and spaces. */
 package Strings;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 public class LongestSubstringWithoutRepeatingCharacters {
@@ -73,6 +75,27 @@ public class LongestSubstringWithoutRepeatingCharacters {
             }
 
             visited[ch] = true;
+            maxLength = Math.max(maxLength, end - start + 1);
+        }
+
+        return maxLength;
+    }
+
+    // Optimal Approach: Use a HashMap to store the characters in the substring and their indices. If a character has appeared before, move the start pointer to the right of the last occurrence of the character.
+    // Time Complexity: O(n) since we are iterating through the string once.
+    // Space Complexity: O(min(m, n)) where m is the size of the character set and n is the length of the string.
+    public int lengthOfLongestSubstringOptimal(String s) {
+        int maxLength = 0;
+        int start = 0;
+        Map<Character, Integer> map = new HashMap<>();
+
+        for(int end=0; end<s.length(); end++){
+            char ch = s.charAt(end);
+            if(map.containsKey(ch)){
+                start = Math.max(start, map.get(ch) + 1);
+            }
+
+            map.put(ch, end);
             maxLength = Math.max(maxLength, end - start + 1);
         }
 
