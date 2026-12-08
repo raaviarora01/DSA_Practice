@@ -23,4 +23,25 @@ public class MaximumAverageSubarrayI {
 
         return (double) maxSum / k;
     }
+
+    // Better Approach: Use Prefix Sum to calculate the sum of each subarray of length k in O(1) time after an initial O(n) preprocessing step.
+    // Time Complexity: O(n) since we are iterating through the array once to calculate the prefix sum and then iterating through the array again to find the maximum sum of subarrays of length k.
+    // Space Complexity: O(n) since we are using an additional array to store the prefix sums.
+    public double findMaxAverageBetter(int[] nums, int k) {
+        int n = nums.length;
+        int[] prefixSum = new int[n + 1];
+
+        for (int i = 0; i < n; i++) {
+            prefixSum[i + 1] = prefixSum[i] + nums[i];
+        }
+
+        int maxSum = Integer.MIN_VALUE;
+
+        for (int i = 0; i <= n - k; i++) {
+            int sum = prefixSum[i + k] - prefixSum[i];
+            maxSum = Math.max(maxSum, sum);
+        }
+
+        return (double) maxSum / k;
+    }
 }
