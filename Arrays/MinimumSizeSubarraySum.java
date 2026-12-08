@@ -23,4 +23,25 @@ public class MinimumSizeSubarraySum {
 
         return minLength == Integer.MAX_VALUE ? 0 : minLength;
     }
+
+    // Optimal Approach: Use Sliding Window technique to calculate the sum of each subarray in O(1) time after an initial O(n) preprocessing step.
+    // Time Complexity: O(n) since we are iterating through the array once to calculate the sum of the subarrays.
+    // Space Complexity: O(1) since we are using a constant amount of space to store the minimum length and the current sum.
+    public int minSubArrayLenOptimal(int target, int[] nums) {
+        int minLength = Integer.MAX_VALUE;
+        int sum = 0;
+        int left = 0;
+
+        for (int right = 0; right < nums.length; right++) {
+            sum += nums[right];
+
+            while (sum >= target) {
+                minLength = Math.min(minLength, right - left + 1);
+                sum -= nums[left];
+                left++;
+            }
+        }
+
+        return minLength == Integer.MAX_VALUE ? 0 : minLength;
+    }
 }
