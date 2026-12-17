@@ -13,6 +13,9 @@ An integer x is a multiple of k if there exists an integer n such that x = n * k
 
 package Arrays;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class ContinuousSubarraySum {
     
     // Brute Force Approach: Iterate through the array and check all possible sub-arrays to find the ones that sum to a multiple of k.
@@ -37,6 +40,35 @@ public class ContinuousSubarraySum {
                 }
             }
         }
+        return false;
+    }
+
+    // Optimal Approach: Use HashMap to store the sum of elements from the start of the array to the current index. If the difference between the current sum and k exists in the HashMap, it means there is a sub-array that sums to a multiple of k.
+    // Time Complexity: O(n) - The method iterates over input array once.
+    // Space Complexity: O(n) - The method uses a HashMap to store the sum of elements from the start of the array to the current index, which can take up to n space in the worst case.
+    public boolean checkSubarraySumOptimal(int[] nums, int k) {
+        if (nums.length < 2) return false;
+
+        Map<Long, Integer> map = new HashMap<>();
+        map.put(0L, -1);
+
+        long sum = 0;
+        long divisor = Math.abs((long) k);
+
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+
+            long rem = (k == 0) ? sum : sum % divisor;
+
+            if (map.containsKey(rem)) {
+                if (i - map.get(rem) >= 2) {
+                    return true;
+                }
+            } else {
+                map.put(rem, i);
+            }
+        }
+
         return false;
     }
 }
