@@ -22,6 +22,10 @@ public class SubarraySumEqualsK {
                 if(sum == k){
                     count++;
                 }
+
+                if(sum >= k){
+                    break;
+                }
             }
         }
 
