@@ -29,4 +29,29 @@ public class MaxConsecutiveOnesIII {
         }
         return max;
     }
+
+    // Better Approach: Use sliding window technique to find the maximum number of consecutive 1's in the array if you can flip at most k 0's.
+    // Time Complexity: O(n) amortized - The method iterates over input array once.
+    // Space Complexity: O(1) - The method uses a constant amount of space for variables to store the count and max values
+    public int longestOnesSlidingWindow(int[] nums, int k) {
+        int max = 0;
+        int left = 0;
+        int zeroCount = 0;
+
+        for(int right=0; right<nums.length; right++){
+            if(nums[right] == 0){
+                zeroCount++;
+            }
+
+            while(zeroCount > k){
+                if(nums[left] == 0){
+                    zeroCount--;
+                }
+                left++;
+            }
+
+            max = Math.max(max, right - left + 1);
+        }
+        return max;
+    }
 }
