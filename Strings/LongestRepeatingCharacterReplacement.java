@@ -52,6 +52,7 @@ public class LongestRepeatingCharacterReplacement {
             max_freq = Math.max(max_freq, hash[ch - 'A']);
             while((right-left+1) - max_freq > k){
                 hash[s.charAt(left) - 'A']--;
+                max_freq = 0;
                 for(int i=0; i<hash.length; i++){
                     max_freq = Math.max(max_freq, hash[i]);
                 }
@@ -64,4 +65,32 @@ public class LongestRepeatingCharacterReplacement {
 
         return longest;
     }   
+
+    // Optimal Approach 2: Use a sliding window to find the longest substring that can be formed by replacing at most k characters. This approach is similar to the better approach but uses a different way to count the maximum frequency of characters in the current window.
+    // Time Complexity: O(n) where n is the length of the given string. We are iterating through the string once and for each character, we are checking the hash array of size 26.
+    // Space Complexity: O(26) = O(1) as we are using a hash array of size 26 for each character in the string.
+    public int characterReplacementOptimalApproach2(String s, int k) {
+        int n = s.length();
+        int longest = 0;
+        int max_freq = 0;
+        int left = 0;
+        int right = 0;
+
+        int hash[] = new int[26];
+
+        while(right < n){
+            char ch = s.charAt(right);
+            hash[ch - 'A']++;
+            max_freq = Math.max(max_freq, hash[ch - 'A']);
+            if((right-left+1) - max_freq > k){
+                hash[s.charAt(left) - 'A']--;
+                left++;
+            }
+
+            longest = Math.max(longest, right-left+1);
+            right++;
+        }
+
+        return longest;
+    }
 }
